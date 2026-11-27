@@ -5,16 +5,16 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/student_management";
-    private static final String USER = "student_user";
-    private static final String PASSWORD = "student123";
+    public static Connection getConnection() throws SQLException, ClassNotFoundException {
+        Class.forName("com.mysql.cj.jdbc.Driver");
 
-    public static Connection getConnection() throws SQLException {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            return DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (ClassNotFoundException e) {
-            throw new SQLException("MySQL JDBC Driver not found!", e);
-        }
+        String host = System.getenv("DB_HOST") != null ? System.getenv("DB_HOST") : "localhost";
+        String port = System.getenv("DB_PORT") != null ? System.getenv("DB_PORT") : "3306";
+        String dbName = System.getenv("DB_NAME") != null ? System.getenv("DB_NAME") : "student_management";
+        String user = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "root";
+        String password = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : "root";
+
+        String url = "jdbc:mysql://" + host + ":" + port + "/" + dbName + "?useSSL=true&requireSSL=true&serverTimezone=UTC";
+        return DriverManager.getConnection(url, user, password);
     }
 }
