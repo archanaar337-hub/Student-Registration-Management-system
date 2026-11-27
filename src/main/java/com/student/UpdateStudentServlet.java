@@ -26,18 +26,20 @@ public class UpdateStudentServlet extends HttpServlet {
             pstmt.setInt(1, id);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
-                out.println("<!DOCTYPE html><html><head><title>Update Student</title><link rel='stylesheet' href='css/style.css'></head><body>");
-                out.println("<div class='container'><h2>Update Student Details</h2>");
+                out.println("<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>Update Student | StudentHub</title><link rel='stylesheet' href='css/style.css'></head><body>");
+                out.println("<header class='header'><div class='container navbar'><h2 class='logo'>Student<span>Hub</span></h2><nav><a href='index.html'>Home</a><a href='register.html'>Register</a><a href='search.html'>Search</a><a href='list' class='active'>Students</a></nav></div></header>");
+                out.println("<main class='page-section'><div class='container'><div class='card-box'>");
+                out.println("<h2 class='page-title'>Update Student Details</h2><p class='page-subtitle'>Modify the student information and save changes.</p>");
                 out.println("<form action='update' method='post'>");
                 out.println("<input type='hidden' name='student_id' value='" + id + "'>");
-                out.println("<label>Full Name:</label><input type='text' name='full_name' value='" + rs.getString("full_name") + "' required>");
-                out.println("<label>Email:</label><input type='email' name='email' value='" + rs.getString("email") + "' required>");
-                out.println("<label>Phone:</label><input type='text' name='phone' value='" + (rs.getString("phone") != null ? rs.getString("phone") : "") + "'>");
-                out.println("<label>Department:</label><input type='text' name='department' value='" + rs.getString("department") + "' required>");
-                out.println("<label>Semester:</label><input type='number' name='semester' min='1' max='8' value='" + rs.getInt("semester") + "' required>");
-                out.println("<label>Admission Date:</label><input type='date' name='admission_date' value='" + rs.getDate("admission_date") + "' required>");
-                out.println("<button type='submit' class='btn'>Update Student</button> <a class='btn' href='list'>Cancel</a>");
-                out.println("</form></div></body></html>");
+                out.println("<div class='form-group'><label>Full Name *</label><input type='text' name='full_name' value='" + rs.getString("full_name") + "' required></div>");
+                out.println("<div class='form-grid'><div class='form-group'><label>Email *</label><input type='email' name='email' value='" + rs.getString("email") + "' required></div>");
+                out.println("<div class='form-group'><label>Phone</label><input type='text' name='phone' value='" + (rs.getString("phone") != null ? rs.getString("phone") : "") + "'></div></div>");
+                out.println("<div class='form-grid'><div class='form-group'><label>Department *</label><input type='text' name='department' value='" + rs.getString("department") + "' required></div>");
+                out.println("<div class='form-group'><label>Semester *</label><input type='number' name='semester' min='1' max='8' value='" + rs.getInt("semester") + "' required></div></div>");
+                out.println("<div class='form-group'><label>Admission Date *</label><input type='date' name='admission_date' value='" + rs.getDate("admission_date") + "' required></div>");
+                out.println("<div class='form-actions'><button type='submit' class='btn blue-btn'>Update Student</button> <a class='btn outline-btn' href='list'>Cancel</a></div>");
+                out.println("</form></div></div></main><footer><p>© 2026 StudentHub | Student Management System</p></footer></body></html>");
             }
         } catch (Exception e) {
             out.println("<h3 style='color:red;'>Error: " + e.getMessage() + "</h3>");

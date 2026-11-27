@@ -2,36 +2,85 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student | StudentHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="container">
-    <h2>New Student Registration</h2>
-    <form action="register" method="post">
-        <label>Full Name *</label>
-        <input type="text" name="full_name" placeholder="Enter full name" required>
 
-        <label>Email *</label>
-        <input type="email" name="email" placeholder="Enter email address" required>
+<header class="header">
+    <div class="container navbar">
+        <h2 class="logo">Student<span>Hub</span></h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html" class="active">Register</a>
+            <a href="search.html">Search</a>
+            <a href="list">Students</a>
+        </nav>
+    </div>
+</header>
 
-        <label>Phone</label>
-        <input type="text" name="phone" placeholder="Enter phone number">
+<main class="page-section">
+    <div class="container">
+        <div class="card-box">
+            <h2 class="page-title">Register New Student</h2>
+            <p class="page-subtitle">Enter the student's academic and contact information below.</p>
 
-        <label>Department *</label>
-        <input type="text" name="department" placeholder="e.g., CSE, ECE, IT" required>
+            <form action="register" method="post">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name" placeholder="e.g., Archana AR" required>
+                </div>
 
-        <label>Semester *</label>
-        <input type="number" name="semester" min="1" max="8" placeholder="1 - 8" required>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" placeholder="student@example.com" required>
+                    </div>
 
-        <label>Admission Date *</label>
-        <input type="date" name="admission_date" required>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" placeholder="e.g., 9876543210">
+                    </div>
+                </div>
 
-        <div>
-            <button type="submit" class="btn">Register Student</button>
-            <a class="btn" href="index.html">Back to Home</a>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Department *</label>
+                        <select name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science (CSE)</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="ECE">Electronics &amp; Comm. (ECE)</option>
+                            <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Semester *</label>
+                        <input type="number" name="semester" min="1" max="8" placeholder="1 - 8" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Admission Date *</label>
+                    <input type="date" name="admission_date" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn blue-btn">Save Student Record</button>
+                    <a href="index.html" class="btn outline-btn">Cancel</a>
+                </div>
+            </form>
         </div>
-    </form>
-</div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 StudentHub | Student Management System</p>
+</footer>
+
 </body>
 </html>

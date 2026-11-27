@@ -27,13 +27,9 @@ public class RegisterServlet extends HttpServlet {
         String semesterStr = request.getParameter("semester");
         String admissionDateStr = request.getParameter("admission_date");
 
-        if (fullName == null || fullName.trim().isEmpty() ||
-                email == null || email.trim().isEmpty() ||
-                department == null || department.trim().isEmpty() ||
-                semesterStr == null || admissionDateStr == null) {
-            out.println("<h3 style='color:red;'>All required fields must be filled!</h3><a href='register.html'>Go Back</a>");
-            return;
-        }
+        out.println("<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>Registration Status | StudentHub</title><link rel='stylesheet' href='css/style.css'></head><body>");
+        out.println("<header class='header'><div class='container navbar'><h2 class='logo'>Student<span>Hub</span></h2><nav><a href='index.html'>Home</a><a href='register.html'>Register</a><a href='search.html'>Search</a><a href='list'>Students</a></nav></div></header>");
+        out.println("<main class='page-section'><div class='container'><div class='card-box'>");
 
         String sql = "INSERT INTO students (full_name, email, phone, department, semester, admission_date) VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -48,15 +44,18 @@ public class RegisterServlet extends HttpServlet {
             pstmt.setDate(6, Date.valueOf(admissionDateStr));
 
             if (pstmt.executeUpdate() > 0) {
-                out.println("<!DOCTYPE html><html><head><link rel='stylesheet' href='css/style.css'></head><body>");
-                out.println("<div class='container'><h2 style='color:green;'>Student Registered Successfully!</h2>");
-                out.println("<a class='btn' href='register.html'>Register Another</a> ");
-                out.println("<a class='btn' href='list'>View All Students</a></div></body></html>");
+                out.println("<div class='alert-success'>Student Registered Successfully!</div>");
+                out.println("<p class='page-subtitle'>The student record has been saved to the database.</p>");
+                out.println("<div class='form-actions'><a class='btn blue-btn' href='list'>View All Students</a> <a class='btn outline-btn' href='register.html'>Register Another</a></div>");
             }
         } catch (SQLIntegrityConstraintViolationException e) {
-            out.println("<h3 style='color:red;'>Error: Email already registered!</h3><a href='register.html'>Try Again</a>");
+            out.println("<div class='alert-error'>Error: This email address is already registered!</div>");
+            out.println("<a class='btn blue-btn' href='register.html'>Try Again</a>");
         } catch (Exception e) {
-            out.println("<h3 style='color:red;'>Database Error: " + e.getMessage() + "</h3><a href='register.html'>Go Back</a>");
+            out.println("<div class='alert-error'>Database Error: " + e.getMessage() + "</div>");
+            out.println("<a class='btn blue-btn' href='register.html'>Go Back</a>");
         }
+
+        out.println("</div></div></main><footer><p>© 2026 StudentHub | Student Management System</p></footer></body></html>");
     }
 }

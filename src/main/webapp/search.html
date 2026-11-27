@@ -2,20 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Search Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Student | StudentHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="container">
-    <h2>Search Student</h2>
-    <form action="list" method="get">
-        <label>Enter Student ID or Name:</label>
-        <input type="text" name="query" placeholder="e.g., 1 or Archana" required>
-        <div>
-            <button type="submit" class="btn">Search</button>
-            <a class="btn" href="index.html">Back to Home</a>
+
+<header class="header">
+    <div class="container navbar">
+        <h2 class="logo">Student<span>Hub</span></h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+            <a href="search.html" class="active">Search</a>
+            <a href="list">Students</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-section">
+    <div class="container">
+        <div class="card-box">
+            <h2 class="page-title">Search Student Records</h2>
+            <p class="page-subtitle">Find any student by entering their Student ID or Full Name.</p>
+
+            <form action="list" method="get">
+                <div class="form-group">
+                    <label>Student ID or Name *</label>
+                    <input type="text" name="query" placeholder="e.g., 1 or Archana" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn blue-btn">Search Student</button>
+                    <a href="list" class="btn outline-btn">View All Students</a>
+                </div>
+            </form>
         </div>
-    </form>
-</div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 StudentHub | Student Management System</p>
+</footer>
+
 </body>
 </html>

@@ -2,18 +2,77 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Student Registration & Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Student Management System</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="container">
-    <h1>Student Registration & Management System</h1>
-    <p>Manage student registrations, view records, search, update, and delete student details.</p>
-    <div class="nav-links">
-        <a class="btn" href="register.html">Register New Student</a>
-        <a class="btn" href="list">View All Students</a>
-        <a class="btn" href="search.html">Search Student</a>
+
+<header class="header">
+    <div class="container navbar">
+        <h2 class="logo">Student<span>Hub</span></h2>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="register.html">Register</a>
+            <a href="search.html">Search</a>
+            <a href="list">Students</a>
+        </nav>
     </div>
-</div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">STUDENT REGISTRATION &amp; MANAGEMENT</p>
+            <h1>
+                Manage Student Records
+                <br>
+                <span>Simply and Efficiently</span>
+            </h1>
+            <p class="description">
+                A simple and efficient platform to register students,
+                manage academic information and maintain student records
+                in one place.
+            </p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn primary-btn">Register Student</a>
+                <a href="list" class="btn secondary-btn">View Students</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features container">
+        <h2>What You Can Do</h2>
+        <p class="section-description">Manage student information with ease.</p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Student Registration</h3>
+                <p>Register new students and save their details.</p>
+                <a href="register.html">Register Now →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>View Students</h3>
+                <p>View and manage all registered student records.</p>
+                <a href="list">View Records →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Search Students</h3>
+                <p>Find student information using ID or name.</p>
+                <a href="search.html">Search Now →</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 StudentHub | Student Management System</p>
+</footer>
+
 </body>
 </html>
